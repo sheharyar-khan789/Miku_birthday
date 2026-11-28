@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-script: "Caveat", cursive;
+
+  --color-blush: #F8EAF0;
+  --color-soft-rose: #E9C8D6;
+  --color-champagne: #D8B77B;
+  --color-ivory: #FFFDFB;
+  --color-mauve: #B989A0;
+  --color-plum: #493641;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #EFE5DE;
+    color: #3E2C36;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #EFE5DE;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+}
+
+/* Luxury brushed 18k champagne gold gradients */
+.gold-foil-text {
+  background: linear-gradient(120deg, #9A7434 0%, #DFBE7E 45%, #B88F47 75%, #876328 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-ribbon-gradient {
+  background: linear-gradient(135deg, #F4DEC0 0%, #DFBC7B 48%, #C49B53 100%);
+}
+
+.paper-surface {
+  background-color: #FFFDF9;
+  background-image: radial-gradient(rgba(216, 183, 123, 0.08) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Gentle candle flame flicker */
+@keyframes candleFlicker {
+  0%, 100% {
+    transform: translateX(-50%) scaleY(1) scaleX(1) rotate(-1deg);
+    opacity: 0.96;
+  }
+  25% {
+    transform: translateX(-50%) scaleY(1.07) scaleX(0.95) rotate(2deg);
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(-50%) scaleY(0.95) scaleX(1.04) rotate(-2deg);
+    opacity: 0.92;
+  }
+  75% {
+    transform: translateX(-50%) scaleY(1.04) scaleX(0.97) rotate(1deg);
+    opacity: 0.98;
+  }
+}
+
+.animate-candle-flame {
+  animation: candleFlicker 1.8s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+/* Floating petal drift */
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(3deg);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
