@@ -1,0 +1,6 @@
+{
+  "name": "For Miku, With Love",
+  "description": "A personalized digital birthday surprise created for Malaika (Miku) by Shaharyar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
