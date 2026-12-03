@@ -1,7 +1,10 @@
 # For Miku, With Love ❤️
 
 A cinematic birthday surprise built with React + Vite + Motion.
-Chapters: Home → Reveal → Photo reel → Memory wall → Rose garden → Letter → Lantern duas → Candles (blow with the mic) → Voice note → Finale.
+Chapters: Home → Reveal → 🎈 Balloon pop (spells her name) → Photo reel → Memory wall → Rose garden → ✉️ Letter (wax-sealed envelope) → Lantern duas → Candles (blow with the mic) → 🎟️ Scratch card → 🥠 Fortune cookies → Voice note (only shown once a voice file is added) → Finale (with a downloadable birthday card).
+
+Sound effects and phone vibration are synthesized, no extra files needed.
+Preview one chapter while editing: `http://localhost:3000/?at=balloons` (also `scratch`, `fortune`, `letter`, `cake`, `finale`, …).
 
 ## Run
 ```bash
@@ -15,6 +18,7 @@ The original 3D version is still available at `/?3d=1`.
 | What | Where |
 | --- | --- |
 | Texts, letter, 10 duas, names | `src/config/birthdayContent.ts` |
+| Balloon word, scratch-card prize, fortune cookies, card text | bottom of `src/config/birthdayContent.ts` |
 | Photo captions | `src/config/assets.ts` (`GALLERY_PHOTOS`) |
 | Photos | `public/assets/photos/` (`miku-01.jpg` … `miku-15.jpg`, `home.jpg`) |
 | Voice note | put `personal-voice.mp3` in `public/assets/audio/` and set `"personalVoice": true` in `public/assets/assets-manifest.json` |

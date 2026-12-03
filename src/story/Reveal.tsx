@@ -16,7 +16,7 @@ export function Reveal({ onNext }: { onNext: () => void }) {
         <p className="mt-1 font-script text-[26px] text-[#ffd0de]">{SECTION_02_REVEAL.cardSecondaryHeading.replace('MY DEAR MIKU', 'My Dear Miku')}</p>
         <p className="mt-4 text-[14px] leading-relaxed text-white/80 font-[family-name:var(--font-serif)] italic text-[17px]">{SECTION_02_REVEAL.cardMessage}</p>
       </motion.div>
-      <motion.div {...d(3.4)} className="mt-8"><NextButton onClick={onNext} label="Yaadein dekhein  →" /></motion.div>
+      <motion.div {...d(3.4)} className="mt-8"><NextButton onClick={onNext} label="Thodi masti  🎈" /></motion.div>
     </div>
   );
 }

@@ -1,9 +1,29 @@
+import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import type { GalleryPhotoItem } from '../config/assets';
-import { BIRTHDAY_META, SECTION_09_FINALE } from '../config/birthdayContent';
+import { BIRTHDAY_META, SECTION_09_FINALE, SECTION_KEEPSAKE } from '../config/birthdayContent';
 import { Fireworks } from './Fx';
+import { saveKeepsakeCard } from './keepsake';
+import { haptic, sfxTada } from './sfx';
 
 export function Finale({ photos, onReplay }: { photos: GalleryPhotoItem[]; onReplay: () => void }) {
+  const [saving, setSaving] = useState(false);
+  useEffect(() => {
+    const t = window.setTimeout(() => {
+      sfxTada();
+      haptic([40, 80, 40, 80, 120]);
+    }, 900);
+    return () => window.clearTimeout(t);
+  }, []);
+  const save = async () => {
+    if (saving) return;
+    setSaving(true);
+    try {
+      await saveKeepsakeCard('/assets/photos/home.jpg');
+    } finally {
+      setSaving(false);
+    }
+  };
   const cols = [0, 1, 2].map((c) => photos.filter((_, i) => i % 3 === c));
   return (
     <div className="absolute inset-0 overflow-hidden bg-[#0d070b]">
@@ -39,10 +59,17 @@ export function Finale({ photos, onReplay }: { photos: GalleryPhotoItem[]; onRep
         ))}
         <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.6, duration: 1 }}
           className="mt-7 font-script text-[28px] text-[#e8c27a]">With warm wishes, {BIRTHDAY_META.senderName} ❤️</motion.p>
-        <motion.button initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 4.4 }}
-          onClick={onReplay} className="glass mt-7 px-6 py-2.5 rounded-full text-[12px] tracking-[0.2em]">
-          ↻ REPLAY
-        </motion.button>
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 4.4 }}
+          className="mt-7 flex flex-col items-center gap-3">
+          <button onClick={() => void save()} disabled={saving}
+            className="px-6 py-3 rounded-full text-[12px] font-semibold tracking-[0.14em] text-[#2a1a22] shadow-[0_10px_40px_rgba(232,194,122,.3)] disabled:opacity-70"
+            style={{ background: 'linear-gradient(135deg,#f9e3b0,#e0b768 55%,#c99a45)' }}>
+            {saving ? SECTION_KEEPSAKE.savingLabel : SECTION_KEEPSAKE.buttonLabel}
+          </button>
+          <button onClick={onReplay} className="glass px-6 py-2.5 rounded-full text-[12px] tracking-[0.2em]">
+            ↻ REPLAY
+          </button>
+        </motion.div>
       </div>
     </div>
   );

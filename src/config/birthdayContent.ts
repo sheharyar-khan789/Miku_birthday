@@ -250,3 +250,51 @@ export const SECTION_09_FINALE = {
   closingSignature: 'WITH WARM WISHES, SHAHARYAR ❤️',
   replayLabel: 'Replay 3D Surprise',
 } as const;
+
+/* ===== New fun chapters (edit freely) ===== */
+
+export const SECTION_BALLOONS = {
+  eyebrow: 'BALLOON POP',
+  title: 'Pehle thodi masti 🎈',
+  subtitle: 'Saare balloons phodo — har ek mein ek letter chhupa hai',
+  /** Letters hidden in the balloons, in order. */
+  word: 'MALAIKA',
+  doneText: 'Naam bhi utna hi pyara, jitni tum 🥹✨',
+  ctaLabel: 'Yaadein dekhein  →',
+} as const;
+
+export const SECTION_SCRATCH = {
+  eyebrow: 'SECRET SURPRISE',
+  title: 'Scratch karo, Miku 🎟️',
+  subtitle: 'Gold card ko ungli se ragdo… andar kuch chhupa hai',
+  prizeKicker: 'OFFICIAL BIRTHDAY TITLE 2026',
+  prizeTitle: '👑 Queen of Smiles',
+  prizeText: 'Is title ke saath: unlimited khushiyan, zero tension, aur saal bhar ki muskurahatein — valid forever ✨',
+  ctaLabel: 'Fortune cookie  🥠',
+} as const;
+
+export const SECTION_FORTUNE = {
+  eyebrow: 'BIRTHDAY FORTUNE',
+  title: 'Tumhari qismat kya kehti hai? 🥠',
+  subtitle: 'Cookie par tap karke todo',
+  againLabel: 'Ek aur cookie',
+  ctaLabel: 'Aakhri surprise  ✨',
+  fortunes: [
+    'Is saal tumhari chai kabhi thandi nahi hogi ☕✨',
+    'Ek din bina alarm ke uthogi… aur phir bhi late nahi hogi 😌',
+    'Tumhari har selfie ka har angle best angle hoga 📸',
+    'Is saal har online order time pe aur sahi size mein aayega 📦😄',
+    'Koi tumhara khana nahi churayega… shayad 🍕😏',
+    'Tumhari hansi is saal bohat se logon ka din bana degi 😊',
+    'Jo dua sab se zyada dil se maangi hai — uski taraf pehla qadam is saal 🤲🏻',
+    'Barish tab hogi jab tumhara mood ho 🌧️💛',
+    'Tumhari playlist ka har gaana perfect timing pe aayega 🎧',
+    'Is saal tumhein utna pyaar milega jitna tum doosron ko deti ho — yaani bohat zyada 💝',
+  ],
+} as const;
+
+export const SECTION_KEEPSAKE = {
+  buttonLabel: '💌 Birthday card save karo',
+  savingLabel: 'Card ban raha hai…',
+  cardLine: 'May this year be your most beautiful one yet.',
+} as const;

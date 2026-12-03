@@ -369,7 +369,7 @@ export function Cake({ onNext }: { onNext: () => void }) {
           ) : (
             <motion.div key="done" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col items-center gap-3">
               <p className="font-script text-[28px] text-[#ffd6e2]">{SECTION_07_CAKE.celebrationHeadline.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())}</p>
-              <NextButton onClick={onNext} label="Ek aur paigham  →" />
+              <NextButton onClick={onNext} label="Ek aur surprise  →" />
               <button onClick={relight} className="text-[12px] text-white/50 underline underline-offset-4">{SECTION_07_CAKE.relightLabel}</button>
             </motion.div>
           )}
